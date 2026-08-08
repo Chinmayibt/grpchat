@@ -1,55 +1,64 @@
 from flask import Flask, render_template, request, redirect, url_for
-from flask_socketio import SocketIO, join_room, leave_room, emit
-import random
-import string
+import uuid
 
 app = Flask(__name__)
 app.secret_key = 'GFVZDKJSVDHJ'
-socketio = SocketIO(app)
 
-rooms = {}
+# In-memory task store: {id: {id, title, description, status, priority}}
+tasks = {}
 
-def generate_room_code():
-    return ''.join(random.choices(string.ascii_uppercase + string.digits, k=6))
+STATUSES = ['todo', 'in-progress', 'done']
+PRIORITIES = ['low', 'medium', 'high']
+
 
 @app.route('/')
 def index():
-    return render_template('index.html')
+    return render_template('index.html', tasks=list(tasks.values()),
+                           statuses=STATUSES, priorities=PRIORITIES)
 
-@app.route('/create_room', methods=['POST'])
-def create_room():
-    room_code = generate_room_code()
-    rooms[room_code] = []
-    return redirect(url_for('room', room_code=room_code))
 
-@app.route('/room/<room_code>', methods=['GET', 'POST'])
-def room(room_code):
-    if request.method == 'POST':
-        username = request.form['username']
-        if username:
-            rooms[room_code].append(username)
-    return render_template('room.html', room_code=room_code)
+@app.route('/tasks', methods=['POST'])
+def create_task():
+    title = request.form.get('title', '').strip()
+    if not title:
+        return redirect(url_for('index'))
+    task_id = str(uuid.uuid4())
+    tasks[task_id] = {
+        'id': task_id,
+        'title': title,
+        'description': request.form.get('description', '').strip(),
+        'status': request.form.get('status', 'todo'),
+        'priority': request.form.get('priority', 'medium'),
+    }
+    return redirect(url_for('index'))
 
-@socketio.on('join')
-def on_join(data):
-    room_code = data['room_code']
-    username = data['username']
-    join_room(room_code)
-    emit('message', {'username': 'Server', 'message': f'{username} has entered the room.'}, room=room_code)
 
-@socketio.on('leave')
-def on_leave(data):
-    room_code = data['room_code']
-    username = data['username']
-    leave_room(room_code)
-    emit('message', {'username': 'Server', 'message': f'{username} has left the room.'}, room=room_code)
+@app.route('/tasks/<task_id>/edit', methods=['POST'])
+def edit_task(task_id):
+    if task_id not in tasks:
+        return redirect(url_for('index'))
+    tasks[task_id]['title'] = request.form.get('title', tasks[task_id]['title']).strip()
+    tasks[task_id]['description'] = request.form.get('description', tasks[task_id]['description']).strip()
+    tasks[task_id]['status'] = request.form.get('status', tasks[task_id]['status'])
+    tasks[task_id]['priority'] = request.form.get('priority', tasks[task_id]['priority'])
+    return redirect(url_for('index'))
 
-@socketio.on('send_message')
-def handle_message(data):
-    room_code = data['room_code']
-    username = data['username']
-    message = data['message']
-    emit('message', {'username': username, 'message': message}, room=room_code)
+
+@app.route('/tasks/<task_id>/status', methods=['POST'])
+def update_status(task_id):
+    if task_id not in tasks:
+        return ('', 404)
+    new_status = request.form.get('status')
+    if new_status in STATUSES:
+        tasks[task_id]['status'] = new_status
+    return redirect(url_for('index'))
+
+
+@app.route('/tasks/<task_id>/delete', methods=['POST'])
+def delete_task(task_id):
+    tasks.pop(task_id, None)
+    return redirect(url_for('index'))
+
 
 if __name__ == '__main__':
-    socketio.run(app, debug=True,port=1000)
+    app.run(debug=True, port=1000)
