@@ -39,4 +39,9 @@ export default defineConfig({
     outDir: '../templates/react',
     emptyOutDir: true,
   },
+  test: {
+    environment: 'jsdom',
+    setupFiles: ['./src/test-setup.js'],
+    globals: true,
+  },
 })
