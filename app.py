@@ -16,8 +16,10 @@ def generate_room_code():
 def index():
     return render_template('index.html')
 
-@app.route('/create_room', methods=['POST'])
+@app.route('/create_room', methods=['GET', 'POST'])
 def create_room():
+    if request.method == 'GET':
+        return redirect(url_for('index'))
     room_code = generate_room_code()
     rooms[room_code] = []
     return redirect(url_for('room', room_code=room_code))
