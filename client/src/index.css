@@ -1,0 +1,58 @@
+/* ============================================================
+   Blood-Red Health Tracking Design System
+   ============================================================
+   Blood Red     : #880808  – core deep red
+   Dark Crimson  : #5A0505  – shadow / deep contrast
+   Oxblood/Garnet: #4A0000  – earthy dark red
+   Bright Alizarin: #B22222 – vivid highlight
+   Charcoal      : #111111  – stark neutral background
+   ============================================================ */
+
+:root {
+  --blood-red:     #880808;
+  --dark-crimson:  #5A0505;
+  --oxblood:       #4A0000;
+  --alizarin:      #B22222;
+  --charcoal:      #111111;
+  --near-black:    #0D0D0D;
+  --text-light:    #F5E6E6;
+  --text-muted:    #C9A0A0;
+  --surface:       rgba(136, 8, 8, 0.08);
+  --surface-hover: rgba(136, 8, 8, 0.18);
+  --border:        rgba(178, 34, 34, 0.35);
+  --shadow:        0 4px 24px rgba(136, 8, 8, 0.45);
+  --radius-sm:     6px;
+  --radius-md:     12px;
+  --radius-lg:     18px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: var(--charcoal);
+  color: var(--text-light);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--near-black); }
+::-webkit-scrollbar-thumb { background: var(--blood-red); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--alizarin); }
+
+/* Utility */
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); border: 0;
+}

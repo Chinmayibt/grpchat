@@ -1,0 +1,157 @@
+/* ========== HomePage Styles ========== */
+.page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--charcoal) 0%, var(--oxblood) 50%, var(--charcoal) 100%);
+  background-size: 400% 400%;
+  animation: bgShift 18s ease infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+@keyframes bgShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ---- Card ---- */
+.card {
+  position: relative;
+  z-index: 1;
+  backdrop-filter: blur(14px);
+  background: rgba(74, 0, 0, 0.35);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 3rem 2.5rem;
+  text-align: center;
+  max-width: 420px;
+  width: 90%;
+  box-shadow: var(--shadow), 0 0 60px rgba(136, 8, 8, 0.3);
+}
+
+/* ---- Heart pulse icon ---- */
+.iconWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  background: var(--blood-red);
+  border-radius: 50%;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 0 0 0 rgba(136, 8, 8, 0.7);
+  animation: heartbeat 1.8s ease-in-out infinite;
+  color: var(--text-light);
+}
+
+.iconWrap svg {
+  width: 32px;
+  height: 32px;
+}
+
+@keyframes heartbeat {
+  0%   { box-shadow: 0 0 0 0 rgba(178, 34, 34, 0.7); }
+  50%  { box-shadow: 0 0 0 18px rgba(178, 34, 34, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(178, 34, 34, 0); }
+}
+
+/* ---- Typography ---- */
+.title {
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--text-light);
+  letter-spacing: -0.5px;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  font-size: 1rem;
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+}
+
+/* ---- CTA button ---- */
+.btn {
+  display: block;
+  width: 100%;
+  padding: 0.9rem 1.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-light);
+  background: linear-gradient(135deg, var(--blood-red), var(--alizarin));
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+  box-shadow: 0 4px 16px rgba(136, 8, 8, 0.5);
+  letter-spacing: 0.3px;
+}
+
+.btn:hover {
+  background: linear-gradient(135deg, var(--alizarin), var(--blood-red));
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(178, 34, 34, 0.6);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+/* ---- Vitals strip ---- */
+.vitals {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+
+.badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(136, 8, 8, 0.25);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.4rem 0.75rem;
+  min-width: 80px;
+}
+
+.badgeLabel {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 2px;
+}
+
+.badgeValue {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--alizarin);
+}
+
+/* ---- Particles ---- */
+.particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.particle {
+  position: absolute;
+  background: radial-gradient(circle, rgba(178,34,34,0.7), rgba(90,5,5,0));
+  border-radius: 50%;
+  animation: floatUp linear infinite;
+  opacity: 0;
+}
+
+@keyframes floatUp {
+  0%   { transform: translateY(0) scale(1);  opacity: 0.7; }
+  80%  { opacity: 0.3; }
+  100% { transform: translateY(-100vh) scale(0.4); opacity: 0; }
+}
